@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roblox Luau Lab</title>
+<meta name="description" content="Step-through lessons on Luau for Roblox developers: metatables, classes, inheritance, composition, architecture, style, types, coroutines, data structures, buffers, ECS, reactive state and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261126a">
+<script src="assets/settings.js?v=20261126a"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="topbar-left">
+      <a class="brand" href="#home">
+        <svg width="28" height="28" viewBox="0 0 46 46" aria-hidden="true">
+          <rect x="5" y="5" width="36" height="36" rx="7" fill="none" stroke="var(--accent)" stroke-width="3.2" transform="rotate(12 23 23)"/>
+          <path d="M16 15 V31 H24" fill="none" stroke="var(--ink)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="31" cy="15" r="3.4" fill="var(--accent)"/>
+        </svg>
+        Roblox Luau Lab
+      </a>
+      <a class="lab-link" href="https://xerseer.github.io/rbx-math-lab/" title="Open the Roblox Math Lab">
+        <svg width="16" height="16" viewBox="0 0 46 46" aria-hidden="true"><line x1="14" y1="32" x2="40" y2="32" stroke="var(--x)" stroke-width="4" stroke-linecap="round"/><line x1="14" y1="32" x2="14" y2="6" stroke="var(--y)" stroke-width="4" stroke-linecap="round"/><line x1="14" y1="32" x2="4" y2="42" stroke="var(--z)" stroke-width="4" stroke-linecap="round"/></svg>
+        Math Lab
+        <svg class="ext" width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2 H10 V8 M10 2 L3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="topbar-right">
+    <nav class="topnav" aria-label="Main">
+      <a href="#home" data-view="home">Subjects</a>
+      <a href="#finder" data-view="finder">I want to…</a>
+      <a href="#reference" data-view="ref">Cheat sheet</a>
+    </nav>
+    <button type="button" class="settings-btn" id="settingsBtn" aria-label="Visual settings" title="Visual settings" aria-expanded="false" aria-controls="settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </button>
+    </div>
+  </div>
+</header>
+<div class="settings" id="settings" role="dialog" aria-label="Visual settings" hidden></div>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section id="view-home">
+    <div class="hero">
+      <h1>Luau you can step through line by line</h1>
+      <p>Pick a subject. Each topic runs a short piece of real Luau one step at a time, with the variables and output beside it. Then it covers where you'd use it in a game and the mistakes to watch for.</p>
+      <div class="axis-key" aria-label="Luau ground rules">
+        <span><b style="color:var(--accent)">--!strict</b> on</span>
+        <span>arrays start at <b>1</b></span>
+        <span><b>:</b> passes self</span>
+        <span><b>~=</b> not equal</span>
+        <span><b>nil</b> = missing</span>
+      </div>
+    </div>
+    <div class="hcats" id="subjects"></div>
+
+    <section class="section" id="finder-sec">
+      <div class="section-head">
+        <div>
+          <h2>I want to…</h2>
+          <p>Start from what you're building. Each card opens the topic that solves it.</p>
+        </div>
+      </div>
+      <div class="finder-tools">
+        <input type="search" id="finderSearch" class="finder-search" placeholder="Search, e.g. class, signal, save, queue…" aria-label="Search the I want to list" autocomplete="off">
+        <div class="finder-filter" id="finderFilter"></div>
+      </div>
+      <p class="finder-empty" id="finderEmpty" hidden>Nothing matches that yet. Try a shorter word, or clear the subject filter.</p>
+      <div class="finder" id="finder"></div>
+    </section>
+  </section>
+
+  <!-- SUBJECT -->
+  <section id="view-subject" class="subject-layout" hidden>
+    <aside class="srail" id="srail" aria-label="Subjects and topics">
+      <div class="srail-head">
+        <span>Topics</span>
+        <button type="button" class="icon-btn" id="railToggle" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg class="collapse-ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="close-ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4 L12 12 M12 4 L4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav class="srail-full" id="srailFull"></nav>
+      <nav class="srail-mini" id="srailMini"></nav>
+    </aside>
+    <div class="rail-resize" id="railResize" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" title="Drag to resize, double-click to reset"></div>
+    <div class="rail-backdrop" id="railBackdrop"></div>
+    <div class="content">
+    <div class="subject-head">
+      <div class="crumbs">
+        <button type="button" class="drawer-btn" id="drawerBtn"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Topics</button>
+        <span><a href="#home">All subjects</a> › <span id="crumbSubj"></span></span>
+      </div>
+      <div class="subject-title"><span id="subjGlyph"></span><h1 id="subjTitle"></h1><p id="subjBlurb"></p></div>
+    </div>
+    <div class="workspace">
+      <div class="stage">
+        <div class="trace" id="trace">
+          <div class="tpane tpane-code">
+            <div class="pane-bar"><span class="exlabel" id="exLabel">Example</span><div class="exsel" id="exSel" role="tablist" aria-label="Examples"></div></div>
+            <pre class="code tcode" id="tcode" tabindex="0" aria-label="Example code, current line highlighted"></pre>
+          </div>
+          <div class="tpane tpane-vars">
+            <div class="pane-bar"><span>Variables</span><span class="pane-hint">changed this step</span></div>
+            <div class="vars" id="vars"></div>
+          </div>
+          <div class="tpane tpane-out">
+            <div class="pane-bar"><span>Output</span></div>
+            <pre class="console" id="console" aria-live="polite"></pre>
+          </div>
+        </div>
+        <div class="stepper">
+          <p class="step-note" id="stepNote"></p>
+          <div class="step-ctl">
+            <button type="button" id="stFirst" title="Back to the start (Home)" aria-label="Back to the start"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 V13 M13 3 L6 8 L13 13 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>
+            <button type="button" id="stPrev" title="Step back (←)" aria-label="Step back"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3 L4 8 L11 13 Z" fill="currentColor"/></svg></button>
+            <button type="button" id="stPlay" class="primary" title="Play (Space)">Play</button>
+            <button type="button" id="stNext" title="Step forward (→)" aria-label="Step forward"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3 L12 8 L5 13 Z" fill="currentColor"/></svg></button>
+            <input type="range" id="stRange" min="0" max="0" step="1" value="0" aria-label="Step">
+            <span class="step-count" id="stCount"></span>
+          </div>
+        </div>
+      </div>
+      <article class="lesson" id="lesson"></article>
+      <div class="panel-resize lesson-resize" id="lessonResize" role="separator" aria-orientation="vertical" aria-label="Resize lesson panel" title="Drag to resize, double-click to reset"></div>
+    </div>
+    </div>
+  </section>
+
+  <!-- CHEAT SHEET -->
+  <section id="view-ref" hidden>
+    <div class="section-head" style="padding-top:28px">
+      <div>
+        <h2>Cheat sheet</h2>
+        <p>The library functions, metamethods and syntax you'll reach for most, with a typical use for each.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" id="refTabs" style="margin-bottom:12px"></div>
+    <div class="tablewrap"><table class="ref" id="refTable"></table></div>
+  </section>
+</main>
+
+<script src="assets/lab.js?v=20261126a"></script>
+<script src="assets/topics/metatables.js?v=20261126a"></script>
+<script src="assets/topics/closures.js?v=20261126a"></script>
+<script src="assets/topics/coroutines.js?v=20261126a"></script>
+<script src="assets/topics/errors.js?v=20261126a"></script>
+<script src="assets/topics/classes.js?v=20261126a"></script>
+<script src="assets/topics/inheritance.js?v=20261126a"></script>
+<script src="assets/topics/composition.js?v=20261126a"></script>
+<script src="assets/topics/patterns.js?v=20261126a"></script>
+<script src="assets/topics/architecture.js?v=20261126a"></script>
+<script src="assets/topics/style.js?v=20261126a"></script>
+<script src="assets/topics/types.js?v=20261126a"></script>
+<script src="assets/topics/types-adv.js?v=20261126a"></script>
+<script src="assets/topics/functional.js?v=20261126a"></script>
+<script src="assets/topics/datastructs.js?v=20261126a"></script>
+<script src="assets/topics/perf.js?v=20261126a"></script>
+<script src="assets/topics/buffers.js?v=20261126a"></script>
+<script src="assets/topics/algorithms.js?v=20261126a"></script>
+<script src="assets/topics/savedata.js?v=20261126a"></script>
+<script src="assets/topics/async.js?v=20261126a"></script>
+<script src="assets/topics/ecs.js?v=20261126a"></script>
+<script src="assets/topics/reactive.js?v=20261126a"></script>
+<script src="assets/topics/interp.js?v=20261126a"></script>
+<script src="assets/topics/determinism.js?v=20261126a"></script>
+<script src="assets/reference.js?v=20261126a"></script>
+<script src="assets/app.js?v=20261126a"></script>
+</body>
+</html>
